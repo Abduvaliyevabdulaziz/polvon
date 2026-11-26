@@ -37,7 +37,7 @@ class Form(StatesGroup):
 
 TEXTS = {
     "ru": {
-        "welcome": "👋 Здравствуйте!Заяки можно отправить с 20:00 по 21:00  Пожалуйста, выберите язык:\n\n👋 Assalomu alaykum! Arizalarni faqatgina:20:00 dan 21:00 oralig'ida jo'natishingiz mumkun Iltimos, tilni tanlang:",
+        "welcome": "👋 Здравствуйте!  Пожалуйста, выберите язык:\n\n👋 Assalomu alaykum! Iltimos, tilni tanlang:",
         "choose_action": "Выберите нужный раздел из меню ниже:",
         "btn_complaint": "⚠️ Жалоба / Претензия",
         "btn_improvement": "💡 Идея по улучшению продукта",
@@ -50,6 +50,7 @@ TEXTS = {
         "btn_back": "⬅️ Отмена / Назад",
     },
     "uz": {
+        "welcome": "👋 Assalomu alaykum!  Iltimos, tilni tanlang: \n\n👋 Здравствуйте!   Пожалуйста, выберите язык:",
         "choose_action": "Quyidagi bo'limlardan birini tanlang:",
         "btn_complaint": "⚠️ Shikoyat / E'tiroz",
         "btn_improvement": "💡 Mahsulotni yaxshilash bo'yicha taklif",
