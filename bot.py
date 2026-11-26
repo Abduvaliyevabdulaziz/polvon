@@ -50,7 +50,6 @@ TEXTS = {
         "btn_back": "⬅️ Отмена / Назад",
     },
     "uz": {
-        "welcome": "👋 Assalomu alaykum! Arizalarni faqatgina:20:00 dan 21:00 oralig'ida jo'natishingiz mumkun Iltimos, tilni tanlang: \n\n👋 Здравствуйте! Заяки можно отправить с 20:00 по 21:00  Пожалуйста, выберите язык:",
         "choose_action": "Quyidagi bo'limlardan birini tanlang:",
         "btn_complaint": "⚠️ Shikoyat / E'tiroz",
         "btn_improvement": "💡 Mahsulotni yaxshilash bo'yicha taklif",
