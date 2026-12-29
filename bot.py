@@ -7,14 +7,14 @@ from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
-from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.fsm.storage.redis import RedisStorage
 from aiogram.types import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     KeyboardButton,
     ReplyKeyboardMarkup,
 )
+
+from storage import create_storage
 
 # ----------------- КОНФИГУРАЦИЯ -----------------
 BOT_TOKEN = os.environ["BOT_TOKEN"]
@@ -23,12 +23,7 @@ ADMIN_ID = int(os.getenv("ADMIN_ID", "1410351628"))  # Ваш числовой T
 
 logging.basicConfig(level=logging.INFO)
 bot = Bot(token=BOT_TOKEN)
-redis_url = os.getenv("REDIS_URL")
-if os.getenv("VERCEL") == "1" and not redis_url:
-    raise RuntimeError("REDIS_URL must be configured on Vercel for persistent bot state")
-
-storage = RedisStorage.from_url(redis_url) if redis_url else MemoryStorage()
-dp = Dispatcher(storage=storage)
+dp = Dispatcher(storage=create_storage())
 
 
 class Form(StatesGroup):
@@ -194,7 +189,7 @@ async def admin_reply_cancel_cmd(message: types.Message, state: FSMContext):
     await message.answer("❌ Отправка ответа отменена.")
 
 
-@dp.message(AdminReply.waiting_for_reply, F.from_user.id == ADMIN_ID)
+@dp.message(AdminReply.waiting_for_reply, F.from_user.id == ADMIN_ID, ~CommandStart())
 async def admin_reply_state_handler(message: types.Message, state: FSMContext):
     data = await state.get_data()
     target_user_id = data.get("reply_target_id")

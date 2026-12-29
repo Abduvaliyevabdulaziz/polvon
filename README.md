@@ -10,8 +10,8 @@ conversation state survives separate serverless function invocations.
    - `BOT_TOKEN`: the bot token from BotFather.
    - `WEBHOOK_SECRET`: a random 1-256 character string containing only letters,
      digits, `_`, or `-`.
-   - `REDIS_URL`: the Redis connection URL (`redis://` or `rediss://`) from an
-     Upstash Redis database.
+   - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` / `KV_REST_API_TOKEN`): recommended on Vercel so FSM state uses stateless HTTPS instead of TCP Redis sockets.
+   - `REDIS_URL`: optional TCP Redis fallback (`redis://` or `rediss://`) if REST env vars are not set.
 3. Ensure **System Environment Variables** are enabled for the project.
 4. Redeploy after saving the environment variables.
 5. Open the production deployment URL once. On its first request, the app
